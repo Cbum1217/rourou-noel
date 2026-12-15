@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#041f20">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>肉肉的圣诞树 · Merry Christmas</title>
+<meta name="description" content="轻点树上的九张照片，和小猫肉肉一起过圣诞。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E🎄%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="hand" viewBox="0 0 24 24"><path d="M7 13V5a1.5 1.5 0 0 1 3 0v6-8a1.5 1.5 0 0 1 3 0v8-7a1.5 1.5 0 0 1 3 0v8-5a1.5 1.5 0 0 1 3 0v8c0 9-10 9-13 4l-3.6-5.4c-1-1.7 1.1-3 2.3-1.8L7 14z"/></symbol>
+<symbol id="music" viewBox="0 0 24 24"><path d="M9 17V5l11-2v12M9 9l11-2"/><ellipse cx="6" cy="18" rx="3" ry="2.4"/><ellipse cx="17" cy="16" rx="3" ry="2.4"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7Q6 3 7.5 4L20 11.3Q21 12 20 12.7L7.5 20Q6 21 6 19.3Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+<symbol id="album" viewBox="0 0 24 24"><path d="M10 3q0 8 8 8-8 0-8 10 0-10-8-10 8 0 8-8Zm9-2v6m-3-3h6m-3 11v6m-3-3h6"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 2 6 9h3l-5 5h4l-5 5h18l-5-5h4l-5-5h3zM12 19v3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+</defs></svg>
+<main id="scene">
+<canvas id="forest" aria-hidden="true"></canvas>
+<header>
+<div class="brand">
+<svg viewBox="0 0 56 54" aria-hidden="true" class="cat"><g stroke-width="1.8"><path d="M10 21Q8 12 11 6q5 1 11 8a25 25 0 0 1 13 0Q41 7 46 6q2 7 0 16C58 48 2 48 10 21Z"/><path d="m14 13 1 5m27-5-1 5M1 26l12 3M2 34l10-2m31-3 11-3m-10 6 10 2M18 26q2-4 5 0m10 0q2-4 5 0M26 30h4l-2 2zM28 32q-3 4-5 1m5-1q3 4 5 1M28 15v4m-5-4 1 3m9-3-1 3"/></g><path fill="#ad3430" stroke="#de8c69" stroke-width="1" d="M15 38q13 7 27 0l-1 5-7 1 4 8-7-1-2-6-13-2z"/></svg>
+<h1>肉肉的圣诞树</h1></div>
+<nav>
+<button class="round" id="sound" aria-label="播放音乐" title="播放音乐" aria-pressed="false"><svg><use href="#music"/></svg></button>
+<button class="round" id="expand" aria-label="全屏" title="全屏"><svg><use href="#full"/></svg></button>
+<button id="camera"><svg><use href="#hand"/></svg><span>手势互动</span></button>
+</nav>
+</header>
+<div id="heading"><span>Merry Christmas</span></div>
+<section id="wish" aria-hidden="true" aria-live="polite">
+<div class="swash">Merry Christmas</div>
+<h2>圣诞快乐</h2>
+<div class="divider">✦</div>
+<p>愿你岁岁平安，常有人惦念<br>也常有小猫，睡在你身边</p>
+<span>肉肉 敬上</span>
+</section>
+<div id="prints"></div>
+<button id="star" aria-label="点亮星星，展开圣诞树" title="展开圣诞树"></button>
+<footer>
+<div id="hint">轻点照片，左右拖动旋转圣诞树</div>
+<div class="row"><button id="toggle"><svg><use href="#album"/></svg><span>展开圣诞树</span></button>
+<button class="gold" id="auto"><svg><use href="#play"/></svg>自动播放</button><button id="finish"><svg><use href="#mail"/></svg>看祝福</button></div><button id="again">再看一次</button>
+</footer>
+</main>
+<section id="viewer" role="dialog" aria-modal="true" aria-label="肉肉的相册" hidden>
+<button id="exit" class="round" aria-label="关闭照片"><svg><use href="#close"/></svg></button>
+<figure id="print">
+<img id="big" alt="">
+<figcaption><span id="caption"></span><span id="count"></span></figcaption>
+</figure>
+<div class="row"><button id="prev">上一张</button><button id="playback" class="gold"><svg><use href="#play"/></svg><span>播放</span></button><button id="next">下一张</button></div>
+</section>
+<section id="intro" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="camTitle">
+<article>
+<button id="cancel" class="round" aria-label="取消"><svg><use href="#close"/></svg></button>
+<h2 id="camTitle">用手点亮圣诞树</h2>
+<p>面对镜头，露出整只手和手腕。请先握拳。</p>
+<dl><dt>握拳</dt><dd>开始，或将装饰收回树上</dd>
+<dt>五指张开</dt><dd>舒展彩带和照片，放下大图</dd>
+<dt>转动手腕</dt><dd>手腕不动，手掌左右倾斜。回正后再选照片</dd>
+<dt>平移手掌</dt><dd>移到照片上，亮起金边后，拇指与食指捏合放大</dd>
+<dt>比耶</dt><dd>只伸食指和中指，收下肉肉的圣诞祝福</dd></dl>
+<p class="small" id="privacy">摄像头画面仅在本机识别，不录制、不上传。</p>
+<button id="start" class="gold">开启摄像头</button>
+</article></section>
+<aside hidden id="monitor"><video muted playsinline id="video"></video><span id="tracking"></span><button class="round" aria-label="关闭摄像头" id="stop"><svg><use href="#close"/></svg></button></aside>
+<div id="cursor" hidden></div>
+<div id="message" role="status" hidden></div>
+<noscript>请在浏览器中开启 JavaScript，查看肉肉的圣诞树。</noscript>
+<script src="batch.js"></script>
+<script src="tree.js"></script>
+<script src="app.js"></script>
+<script src="hands.js"></script>
+</body>
+</html>
