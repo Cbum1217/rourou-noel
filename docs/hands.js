@@ -11,7 +11,32 @@ async function makeDetector(mainOnly=false){
  const bundle=src('vision_bundle.mjs','text/javascript');
  const paths={wasmLoaderPath:src('vision_wasm_internal.js','text/javascript'),wasmBinaryPath:src('vision_wasm_internal.wasm','application/wasm')};
  let modelAssetPath=src('hand.task','application/octet-stream');
- const options={baseOptions:{modelAssetPath,delegate:'CPU'},numHands:1,runningMode:'VIDEO',minHandDetectionConfidence:.52,minHandPresenceConfidence:.5,minTrackingConfidence:.5};return createTracker(bundle,paths,options,mainOnly)
+ // Load both large binaries together. Network time must not use up the
+ // worker's initialization deadline or force recognition onto the UI thread.
+ const blobs=[];
+ if(!local){
+  let received=0,percent=-1;
+  async function download(url,type){
+   const response=await fetch(url);
+   if(!response.ok)throw Error('Vision asset unavailable');
+   if(!response.body)return new Blob([await response.arrayBuffer()],{type});
+   const reader=response.body.getReader(),parts=[];
+   while(true){
+    const {done,value}=await reader.read();if(done)break;
+    parts.push(value);received+=value.byteLength;
+    const progress=Math.min(99,Math.floor(received*100/(9574032+7819105)));
+    if(active&&progress!==percent){percent=progress;tracking.textContent='加载手势 '+percent+'%'}
+   }
+   return new Blob(parts,{type})
+  }
+  const files=await Promise.all([download(paths.wasmBinaryPath,'application/wasm'),download(modelAssetPath,'application/octet-stream')]);
+  for(const file of files)blobs.push(URL.createObjectURL(file));
+  [paths.wasmBinaryPath,modelAssetPath]=blobs;
+  if(active)tracking.textContent='正在启动手势…'
+ }
+ const options={baseOptions:{modelAssetPath,delegate:'CPU'},numHands:1,runningMode:'VIDEO',minHandDetectionConfidence:.52,minHandPresenceConfidence:.5,minTrackingConfidence:.5};
+ try{return await createTracker(bundle,paths,options,mainOnly)}
+ finally{for(const url of blobs)URL.revokeObjectURL(url)}
 }
 function unmark(){
  cursor.classList.remove("locked");
@@ -55,7 +80,7 @@ $('start').onclick=async()=>{
  await video.play();
  if(token!==run)return;
  detectorPromise??=makeDetector().catch(e=>{detectorPromise=null;throw e});
- const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Error('load timeout')),85000));
+ const timeout=new Promise((_,reject)=>setTimeout(()=>reject(Error('load timeout')),180000));
  detector=await Promise.race([detectorPromise,timeout]);
  if(token!==run)return;
  offThread=detector.background;tracking.textContent='请先握拳';armed=false;album(false);prevTime=0;oldFrame=-1;cool=0;loop(performance.now())
