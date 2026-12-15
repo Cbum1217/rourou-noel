@@ -291,8 +291,24 @@ window.addEventListener('keydown',e=>{
 });
 
 function tell(str,time=3600){clearTimeout(notice);$('message').textContent=str;$('message').hidden=false;notice=setTimeout(()=>$('message').hidden=true,time)}
+let slideNumber=0;
+const nextPhoto=new Image();
+nextPhoto.fetchPriority='low';
 function render(){
- let [id,title]=shots[current];big.style.setProperty('--ratio',({1:1,2:999/1263,6:4/3})[id]||.75);big.style.aspectRatio=({1:'1 / 1',2:'999 / 1263',6:'4 / 3'})[id]||'3 / 4';big.src=typeof library==='undefined'?id+'.jpg':library[id];big.alt=title;
+ const [id,title]=shots[current],slide=++slideNumber;
+ big.style.setProperty('--ratio',({1:1,2:999/1263,6:4/3})[id]||.75);
+ big.style.aspectRatio=({1:'1 / 1',2:'999 / 1263',6:'4 / 3'})[id]||'3 / 4';
+ big.alt=title;
+ if(typeof library!=='undefined')big.src=library[id];
+ else{
+  // Show the cached print while the full photo travels over a slower connection.
+  const preview=cards[current].querySelector('img'),full=new Image();
+  if(preview.naturalWidth)big.src=preview.src;
+  else big.src=id+'.jpg';
+  full.onload=()=>{if(slide===slideNumber&&!viewer.hidden)big.src=full.src};
+  full.fetchPriority='high';full.src=id+'.jpg';
+  if(playing)nextPhoto.src=shots[(current+1)%shots.length][0]+'.jpg'
+ }
  $('caption').textContent=title;$('count').textContent='0'+(current+1)+' / 09';
  if(!reduce&&$('print').animate)$('print').animate([{opacity:.38,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:380,easing:'ease-out'});
 }
